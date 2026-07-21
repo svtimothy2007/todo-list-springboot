@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Header Section -->
+        <header class="app-header">
+            <h1>📝 My To-Do List</h1>
+            <p class="subtitle">Stay organized, stay productive.</p>
+        </header>
+
+        <!-- Stats Section -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <span class="stat-number" id="totalCount" th:text="${tasks.size()}">0</span>
+                <span class="stat-label">Total</span>
+            </div>
+            <div class="stat-card pending">
+                <span class="stat-number" id="pendingCount" th:text="${pendingCount}">0</span>
+                <span class="stat-label">Pending</span>
+            </div>
+            <div class="stat-card completed">
+                <span class="stat-number" id="completedCount" th:text="${completedCount}">0</span>
+                <span class="stat-label">Completed</span>
+            </div>
+        </div>
+
+        <!-- Add Task Form -->
+        <div class="add-task-card">
+            <input type="text" id="taskTitle" placeholder="What needs to be done?" maxlength="255">
+            <input type="text" id="taskDescription" placeholder="Description (optional)" maxlength="1000">
+            <button id="addTaskBtn" class="btn-add">+ Add Task</button>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <!-- Task List -->
+        <ul class="task-list" id="taskList">
+            <li class="task-item" th:each="task : ${tasks}"
+                th:classappend="${task.completed} ? 'completed' : ''"
+                th:attr="data-id=${task.id},data-completed=${task.completed}">
+
+                <div class="task-left">
+                    <input type="checkbox" class="task-checkbox" th:checked="${task.completed}">
+                    <div class="task-content">
+                        <span class="task-title" th:text="${task.title}">Task title</span>
+                        <span class="task-description" th:text="${task.description}">Description</span>
+                    </div>
+                </div>
+
+                <div class="task-actions">
+                    <button class="btn-icon btn-edit" title="Edit">✏️</button>
+                    <button class="btn-icon btn-delete" title="Delete">🗑️</button>
+                </div>
+            </li>
+        </ul>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" th:style="${tasks.size() > 0} ? 'display:none;' : 'display:block;'">
+            <p>🎉 No tasks yet. Add one above to get started!</p>
+        </div>
+
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-box">
+            <h3>Edit Task</h3>
+            <input type="text" id="editTaskTitle" placeholder="Task title" maxlength="255">
+            <input type="text" id="editTaskDescription" placeholder="Description" maxlength="1000">
+            <div class="modal-actions">
+                <button id="saveEditBtn" class="btn-add">Save</button>
+                <button id="cancelEditBtn" class="btn-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
